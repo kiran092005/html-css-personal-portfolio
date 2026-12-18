@@ -1,149 +1,386 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiran S | Portfolio</title>
 
-    body {
-      line-height: 1.6;
-      color: #333;
-      background-color: #FFF6DA;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
 
-    header {
-      background:navy;
-      color: white;
-      padding: 20px 0;
-      text-align: center;
-    }
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #FFF6DA;
+        }
 
-    header h1 {
-      margin-bottom: 10px;
-    }
+        header {
+            background: navy;
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
 
-    nav ul {
-      list-style: none;
-    }
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
 
-    nav ul li {
-      display: inline;
-      margin: 1px;
-    }
+        header p {
+            color: #dbeafe;
+            margin-bottom: 15px;
+        }
 
-    nav ul li a {
-      color: #ECEEDF;
-      text-decoration: none;
-      font-weight: bold;
-    }
+        nav ul {
+            list-style: none;
+        }
 
-    section {
-      padding: 40px 20px;
-      max-width: 900px;
-      margin: auto;
-    }
+        nav ul li {
+            display: inline-block;
+            margin: 5px 12px;
+        }
 
-    .about, .skills, .projects, .contact {
-      margin-bottom: 40px;
-    }
+        nav ul li a {
+            color: #ECEEDF;
+            text-decoration: none;
+            font-weight: bold;
+        }
 
-    h2 {
-      margin-bottom: 20px;
-      color: navy;
-      border-bottom: 2px solid #eee;
-      display: inline-block;
-      padding-bottom: 5px;
-    }
+        nav ul li a:hover {
+            color: #FFD700;
+        }
 
-    .skills ul {
-      list-style: square;
-      padding-left: 20px;
-    }
+        section {
+            padding: 40px 20px;
+            max-width: 950px;
+            margin: auto;
+        }
 
-    .projects .card {
-      border: 1px solid gainsboro;
-      border-radius: 8px;
-      padding: 15px;
-      margin: 10px 0;
-      transition: 0.3s;
-    }
+        section h2 {
+            margin-bottom: 20px;
+            color: navy;
+            border-bottom: 2px solid #ccc;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
 
-    .projects .card:hover {
-      box-shadow: 0 4px 8px rgba(100, 178, 230, 0.2);
-    }
+        .about p {
+            text-align: justify;
+        }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #f4f4f4;
-      margin-top: 40px;
-    }
-  </style>
+        /* Education */
+
+        .education-card {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-left: 4px solid navy;
+            border-radius: 6px;
+        }
+
+        .education-card h3 {
+            color: navy;
+        }
+
+        /* Skills */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid gainsboro;
+        }
+
+        .skill-card h3 {
+            color: navy;
+            margin-bottom: 8px;
+        }
+
+        /* Projects */
+
+        .projects .card {
+            background: white;
+            border: 1px solid gainsboro;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: 0.3s;
+        }
+
+        .projects .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .projects .card h3 {
+            color: navy;
+            margin-bottom: 8px;
+        }
+
+        .tech {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .projects ul {
+            padding-left: 20px;
+        }
+
+        /* Contact */
+
+        .contact-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+        }
+
+        a {
+            color: navy;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: navy;
+            color: white;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            nav ul li {
+                margin: 5px 7px;
+            }
+
+            section {
+                padding: 30px 15px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-  <header>
-    <h1>My Portfolio</h1>
-    <nav>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+    <!-- Header -->
+    <header>
+        <h1>KIRAN S</h1>
+        <p>Computer Science Engineering Student | AI/ML | Software Development</p>
 
-  <section id="about" class="about">
-    <h2>About Me</h2>
-    <p>Hello! I am KIRAN S, a passionate student interested in web development and software projects. I love learning new technologies and building creative solutions.</p>
-  </section>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-  <section id="skills" class="skills">
-    <h2>Skills</h2>
-    <ul>
-      <li>HTML & CSS</li>
-      <li>Grid and Flexbox</li>
-      <li>C / C++</li>
-       <li>python</li>
-      <li>Data Structures & Algorithms</li>
-      <li>Problem Solving</li>
-     
-      
-    </ul>
-  </section>
+    <!-- About -->
+    <section id="about" class="about">
+        <h2>About Me</h2>
 
-  <section id="projects" class="projects">
-    <h2>Projects</h2>
-    <div class="card">
-      <h3>Portfolio Website</h3>
-      <p>A responsive portfolio built using only HTML & CSS.</p>
-    </div>
-    <div class="card">
-      <h3>Restaurant Menu Page</h3>
-      <p>A styled food menu webpage with categories and prices.</p>
-    </div>
-  </section>
+        <p>
+            I am Kiran S, a Computer Science and Engineering student
+            at SASTRA Deemed to be University. I have skills in Python,
+            SQL, and software development, with hands-on experience in
+            building AI-powered applications, machine learning solutions,
+            and data-driven projects.
 
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <div class="contact-info">
-    <p>Email: <a href="mailto:kiransundarakasi0911@gmail.com">kiransundarakasi0911@gmail.com</a></p>
-    <p>GitHub: <a href="https://github.com/kiran092005">kiran092005</a></p>
-</div>
+            I am interested in Artificial Intelligence, Machine Learning,
+            and software development. I enjoy learning new technologies
+            and developing practical solutions to real-world problems.
+        </p>
+    </section>
 
-  </section>
+    <!-- Education -->
+    <section id="education">
+        <h2>Education</h2>
 
-  <footer>
-    <p>&copy; 2025 My Portfolio | All Rights Reserved</p>
-  </footer>
+        <div class="education-card">
+            <h3>SASTRA Deemed to be University</h3>
+            <p>B.Tech - Computer Science and Engineering</p>
+            <p>2023 - Present</p>
+            <p><strong>CGPA:</strong> 7.29</p>
+        </div>
+
+        <div class="education-card">
+            <h3>ARR Matric HR SEC School</h3>
+            <p>Higher Secondary Course</p>
+            <p>2023</p>
+            <p><strong>Percentage:</strong> 86.5%</p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+                <p>C++, C, Python</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Frontend</h3>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Databases</h3>
+                <p>SQL, MongoDB, SQLite</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>AI & Machine Learning</h3>
+                <p>Machine Learning, Deep Learning, PyTorch, DINOv2</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Data Analytics</h3>
+                <p>Data Visualization, Excel</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tools & Platforms</h3>
+                <p>Git, GitHub, Google Colab, Streamlit, Gradio, VS Code</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects">
+        <h2>My Projects</h2>
+
+        <div class="card">
+            <h3>Placement Preparation Chatbot</h3>
+
+            <p class="tech">
+                <strong>Technologies:</strong>
+                Streamlit, Groq API, SQLite, Python
+            </p>
+
+            <ul>
+                <li>
+                    Built an AI-powered placement preparation assistant
+                    with aptitude practice, DSA guidance, mock interviews,
+                    and resume analysis.
+                </li>
+
+                <li>
+                    Integrated Groq LLM API to provide personalized
+                    interview preparation, company-specific guidance,
+                    and intelligent question answering.
+                </li>
+
+                <li>
+                    Developed an interactive dashboard with progress
+                    tracking, performance analytics, and user profile
+                    management.
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>RAVE - Waste Classification System</h3>
+
+            <p class="tech">
+                <strong>Technologies:</strong>
+                Python, PyTorch, DINOv2, FAISS, Gradio
+            </p>
+
+            <ul>
+                <li>
+                    Developed a DINOv2-based waste classification system
+                    using feature fusion and retrieval-aware visual
+                    extraction for multi-class waste recognition.
+                </li>
+
+                <li>
+                    Achieved 98.38% accuracy and 98.39% F1-score across
+                    9 waste categories.
+                </li>
+
+                <li>
+                    Deployed the solution as a Gradio web application
+                    with real-time inference and visualization.
+                </li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2>Contact Me</h2>
+
+        <div class="contact-info">
+
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:kiransundarakasi0911@gmail.com">
+                    kiransundarakasi0911@gmail.com
+                </a>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <a href="tel:8148902365">8148902365</a>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                Kumbakonam, Tamil Nadu
+            </p>
+
+            <p>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/kiran092005"
+                   target="_blank">
+                    github.com/kiran092005
+                </a>
+            </p>
+
+            <p>
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/kiran-sundarakasi-8938b5380"
+                   target="_blank">
+                    View LinkedIn Profile
+                </a>
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Kiran S | All Rights Reserved</p>
+    </footer>
 
 </body>
 </html>
